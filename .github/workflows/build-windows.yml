@@ -1,0 +1,31 @@
+name: Build ADMENOS AI MAX 2.0 for Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, admenos-ai-max-2.0]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Check Python syntax
+        run: python -m compileall -q assistant.py driver_manager.py
+      - name: Build EXE
+        run: python -m PyInstaller --noconfirm --clean --windowed --onefile --name ADMENOS_AI_MAX_2_0 --collect-all speech_recognition --collect-all pyaudio --collect-all pyttsx3 assistant.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ADMENOS-AI-MAX-2.0-Windows
+          path: dist/ADMENOS_AI_MAX_2_0.exe
