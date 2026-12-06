@@ -185,7 +185,7 @@ class Assistant:
         info=tk.Frame(lower,bg=c['panel'],width=270); info.pack(side='right',fill='y'); info.pack_propagate(False)
         self.label(info,'БЫСТРЫЕ РАЗДЕЛЫ',9,True,c['muted']).pack(anchor='w',padx=16,pady=(18,10))
         for text,fn in [('Сведения о компьютере',self.show_pc),('Проверить драйверы',self.show_drivers),('Настроить приложение',self.settings)]:self.button(info,text,fn).pack(fill='x',padx=12,pady=5)
-        self.label(info,'ИИ работает локально через Ollama. Для ответов сначала установи Ollama и загрузи модель.',9,False,c['muted']).pack(anchor='w',padx=16,pady=18,wraplength=230,justify='left')
+        note=self.label(info,'ИИ работает локально через Ollama. Для ответов сначала установи Ollama и загрузи модель.',9,False,c['muted']); note.configure(wraplength=230,justify='left'); note.pack(anchor='w',padx=16,pady=18)
     def show_agent(self):
         p=self.clear('agent'); c=self.c; self.page_title(p,'ИИ-агент','Ответы и инструменты работают через локальную модель Ollama.')
         box=tk.Frame(p,bg=c['card'],highlightbackground='#303438',highlightthickness=1); box.pack(fill='both',expand=True)
@@ -241,10 +241,10 @@ class Assistant:
             self.label(body,title,10,True,c['muted']).pack(anchor='w',pady=(10,4)); v=tk.StringVar(value=val); vars[key]=v
             if key=='ollama_model':model_box=ttk.Combobox(body,textvariable=v,values=self.cached_models); model_box.pack(fill='x',ipady=5)
             else:tk.Entry(body,textvariable=v,bg='#292d30',fg=c['text'],insertbackground=c['text'],relief='flat').pack(fill='x',ipady=8)
-        self.label(body,'Скачай готовую модель для ADMENOS. Она работает на этом компьютере через Ollama и поддерживает чат, инструменты агента и изображения.',9,False,c['muted']).pack(anchor='w',pady=(5,5),wraplength=540,justify='left')
+        model_intro=self.label(body,'Скачай готовую модель для ADMENOS. Она работает на этом компьютере через Ollama и поддерживает чат, инструменты агента и изображения.',9,False,c['muted']); model_intro.configure(wraplength=540,justify='left'); model_intro.pack(anchor='w',pady=(5,5))
         setup_box=tk.Frame(body,bg=c['panel'],highlightbackground='#303438',highlightthickness=1); setup_box.pack(fill='x',pady=(2,8))
         self.label(setup_box,'Модель ADMENOS • около 1,9 ГБ',10,True,c['accent']).pack(anchor='w',padx=12,pady=(10,3))
-        self.label(setup_box,'Загрузка начнётся только после нажатия. Понадобится интернет и свободное место на диске.',9,False,c['muted']).pack(anchor='w',padx=12,pady=(0,7),wraplength=520,justify='left')
+        download_note=self.label(setup_box,'Загрузка начнётся только после нажатия. Понадобится интернет и свободное место на диске.',9,False,c['muted']); download_note.configure(wraplength=520,justify='left'); download_note.pack(anchor='w',padx=12,pady=(0,7))
         model_hint=self.label(setup_box,'Сначала убедись, что Ollama установлена и запущена.',9,False,c['muted']); model_hint.pack(anchor='w',padx=12,pady=(0,6))
         download_bar=ttk.Progressbar(setup_box,mode='determinate',maximum=100); download_bar.pack(fill='x',padx=12,pady=(0,8))
         model_actions=tk.Frame(setup_box,bg=c['panel']); model_actions.pack(fill='x',padx=10,pady=(0,9))
@@ -262,7 +262,7 @@ class Assistant:
         language=tk.StringVar(value=self.cfg.get('language','ru-RU')); self.label(body,'Язык распознавания речи',10,True,c['muted']).pack(anchor='w',pady=(8,4)); ttk.Combobox(body,textvariable=language,state='readonly',values=['ru-RU','en-US','he-IL']).pack(anchor='w',fill='x'); vars['language']=language
         speak=tk.BooleanVar(value=self.cfg.get('speak_replies',True)); animations=tk.BooleanVar(value=self.cfg.get('animations',True)); wake=tk.BooleanVar(value=self.cfg.get('wake_word',True))
         tk.Checkbutton(body,text='Озвучивать ответы',variable=speak,bg=c['bg'],fg=c['text'],selectcolor=c['panel'],activebackground=c['bg']).pack(anchor='w',pady=(12,2)); tk.Checkbutton(body,text='Анимации перехода и печати ответа',variable=animations,bg=c['bg'],fg=c['text'],selectcolor=c['panel'],activebackground=c['bg']).pack(anchor='w',pady=2); tk.Checkbutton(body,text='Голосовая команда начинается со слова «Адменос»',variable=wake,bg=c['bg'],fg=c['text'],selectcolor=c['panel'],activebackground=c['bg']).pack(anchor='w',pady=2)
-        self.label(body,'Распознавание речи использует интернет-службу Google и работает только после нажатия кнопки микрофона.',9,False,c['muted']).pack(anchor='w',pady=(5,0),wraplength=500,justify='left')
+        speech_note=self.label(body,'Распознавание речи использует интернет-службу Google и работает только после нажатия кнопки микрофона.',9,False,c['muted']); speech_note.configure(wraplength=500,justify='left'); speech_note.pack(anchor='w',pady=(5,0))
         def apply(close=False):
             self.cfg.update(ollama_url=vars['ollama_url'].get().strip().rstrip('/'),ollama_model=vars['ollama_model'].get().strip(),language=language.get(),speak_replies=speak.get(),animations=animations.get(),wake_word=wake.get()); save_config(self.cfg); self.apply_theme(); self.refresh_page(); self.check_ollama()
             if close:win.destroy()
